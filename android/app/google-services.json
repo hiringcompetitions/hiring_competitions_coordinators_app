@@ -1,0 +1,134 @@
+{
+  "project_info": {
+    "project_number": "438545075754",
+    "project_id": "hiring-competitions-ff5cd",
+    "storage_bucket": "hiring-competitions-ff5cd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:438545075754:android:77ede1eb866fbd33f47d53",
+        "android_client_info": {
+          "package_name": "com.example.hiring_competition_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "438545075754-33sv1ecp62nl42e7voefftse0g4il4ln.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hiring_competition_app",
+            "certificate_hash": "8c037775bf0ade36940833f3d90c1209bba5b140"
+          }
+        },
+        {
+          "client_id": "438545075754-bin9uf7vnq0k5pqjigd7h46docpvho06.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.hiring_competition_app",
+            "certificate_hash": "5ae4636fe0d1772306c81df4323aff60846e09d6"
+          }
+        },
+        {
+          "client_id": "438545075754-18r62jc2cs3omtq5djrp2ku9nnm36psn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBv2DZUWmD6kfpjopwxtyn5nnFBsb5oTro"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "438545075754-18r62jc2cs3omtq5djrp2ku9nnm36psn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "438545075754-cto55u9clbf4t4nrjp71c366gjk7fg4u.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.hiringCompetitionsAdminPortal"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:438545075754:android:28dbb72bcdffd744f47d53",
+        "android_client_info": {
+          "package_name": "com.example.hiring_competitions_admin_portal"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "438545075754-18r62jc2cs3omtq5djrp2ku9nnm36psn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBv2DZUWmD6kfpjopwxtyn5nnFBsb5oTro"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "438545075754-18r62jc2cs3omtq5djrp2ku9nnm36psn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "438545075754-cto55u9clbf4t4nrjp71c366gjk7fg4u.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.hiringCompetitionsAdminPortal"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:438545075754:android:9049d15ec46ad5aaf47d53",
+        "android_client_info": {
+          "package_name": "com.example.hiring_competitions_coordinators_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "438545075754-18r62jc2cs3omtq5djrp2ku9nnm36psn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBv2DZUWmD6kfpjopwxtyn5nnFBsb5oTro"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "438545075754-18r62jc2cs3omtq5djrp2ku9nnm36psn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "438545075754-cto55u9clbf4t4nrjp71c366gjk7fg4u.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.hiringCompetitionsAdminPortal"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
