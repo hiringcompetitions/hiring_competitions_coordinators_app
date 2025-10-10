@@ -1,10 +1,15 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+import 'package:hiring_competitions_coordinators_app/backend/providers/firestore_provider.dart';
 import 'package:hiring_competitions_coordinators_app/views/home/widgets/info_card.dart';
 import 'package:hiring_competitions_coordinators_app/views/home/widgets/opportunity_card.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  final VoidCallback? onNavigateToSearch;
+  
+  const HomePage({super.key, this.onNavigateToSearch});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -33,6 +38,12 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     Future.delayed(Duration(milliseconds: 300), () {
       if (mounted) _animationController.forward();
     });
+
+    // Fetch total opportunities count
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final provider = Provider.of<FirestoreProvider>(context, listen: false);
+      provider.fetchTotalOpportunitiesCount();
+    });
   }
 
   @override
@@ -40,6 +51,20 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     _animationController.dispose();
     super.dispose();
   }
+
+  String _formatDate(dynamic date) {
+    if (date == null) return 'N/A';
+    try {
+      if (date is Timestamp) {
+        final DateTime dateTime = date.toDate();
+        return "${dateTime.year}-${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2, '0')}";
+      }
+      return date.toString();
+    } catch (e) {
+      return 'N/A';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -182,93 +207,123 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                     SizedBox(height: 16),
                     Row(
                       children: [
+                        // 2028 Batch Count
                         Expanded(
-                          child: Container(
-                            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withAlpha(38),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Column(
-                              children: [
-                                Text(
-                                  "245",
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                  ),
+                          child: StreamBuilder<QuerySnapshot>(
+                            stream: Provider.of<FirestoreProvider>(context, listen: false).getUsersByBatch("2028"),
+                            builder: (context, snapshot) {
+                              int count = 0;
+                              if (snapshot.hasData) {
+                                count = snapshot.data!.docs.length;
+                              }
+                              return Container(
+                                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withAlpha(38),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
-                                Text(
-                                  "2028",
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 11,
-                                    color: Colors.white.withAlpha(160),
-                                    fontWeight: FontWeight.w500,
-                                  ),
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      "$count",
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    Text(
+                                      "2028",
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 11,
+                                        color: Colors.white.withAlpha(160),
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
+                              );
+                            },
                           ),
                         ),
                         SizedBox(width: 12),
+                        // 2027 Batch Count
                         Expanded(
-                          child: Container(
-                            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withAlpha(38),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Column(
-                              children: [
-                                Text(
-                                  "192",
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                  ),
+                          child: StreamBuilder<QuerySnapshot>(
+                            stream: Provider.of<FirestoreProvider>(context, listen: false).getUsersByBatch("2027"),
+                            builder: (context, snapshot) {
+                              int count = 0;
+                              if (snapshot.hasData) {
+                                count = snapshot.data!.docs.length;
+                              }
+                              return Container(
+                                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withAlpha(38),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
-                                Text(
-                                  "2027",
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 11,
-                                    color: Colors.white.withAlpha(160),
-                                    fontWeight: FontWeight.w500,
-                                  ),
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      "$count",
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    Text(
+                                      "2027",
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 11,
+                                        color: Colors.white.withAlpha(160),
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
+                              );
+                            },
                           ),
                         ),
                         SizedBox(width: 12),
+                        // 2026 Batch Count
                         Expanded(
-                          child: Container(
-                            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withAlpha(38),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Column(
-                              children: [
-                                Text(
-                                  "402",
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                  ),
+                          child: StreamBuilder<QuerySnapshot>(
+                            stream: Provider.of<FirestoreProvider>(context, listen: false).getUsersByBatch("2026"),
+                            builder: (context, snapshot) {
+                              int count = 0;
+                              if (snapshot.hasData) {
+                                count = snapshot.data!.docs.length;
+                              }
+                              return Container(
+                                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withAlpha(38),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
-                                Text(
-                                  "2026",
-                                  style: GoogleFonts.poppins(
-                                    fontSize: 11,
-                                    color: Colors.white.withAlpha(160),
-                                    fontWeight: FontWeight.w500,
-                                  ),
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      "$count",
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    Text(
+                                      "2026",
+                                      style: GoogleFonts.poppins(
+                                        fontSize: 11,
+                                        color: Colors.white.withAlpha(160),
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
+                              );
+                            },
                           ),
                         ),
                       ],
@@ -284,35 +339,54 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                 builder: (context, child) {
                   return Transform.scale(
                     scale: _scaleAnimation.value,
-                    child: Container(
-                      height: 164,
-                      margin: EdgeInsets.symmetric(horizontal: 16),
-                      child: Row(
-                        children: [
-                          // Total Opportunities Card
-                          InfoCard(
-                            title: "Total\nOpportunities",
-                            count: "150",
-                            icon1: Icons.trending_up,
-                            icon2: Icons.work_outline,
-                            backgroundColors: [
-                              Color(0xFF4A90E2),
-                              Color(0xFF357ABD),
-                            ],
-                          ),
-                          SizedBox(width: 10,),
-                          InfoCard(
-                            title: "Active\nOpportunities",
-                            count: "67",
-                            icon1: Icons.notifications_active_outlined,
-                            icon2: Icons.work_outline,
-                            backgroundColors: [
-                              Color.fromARGB(255, 226, 74, 74),
-                              Color.fromARGB(255, 189, 53, 53),
-                            ],
-                          ),
-                        ],
-                      ),
+                    child: Consumer<FirestoreProvider>(
+                      builder: (context, provider, child) {
+                        return StreamBuilder<QuerySnapshot>(
+                          stream: provider.getOpportunities(),
+                          builder: (context, snapshot) {
+                            int totalCount = provider.totalOpportunities;
+                            int activeCount = 0;
+                            
+                            if (snapshot.hasData) {
+                              activeCount = snapshot.data!.docs.where((doc) {
+                                final data = doc.data() as Map<String, dynamic>;
+                                return data['isActive'] == true;
+                              }).length;
+                            }
+
+                            return Container(
+                              height: 164,
+                              margin: EdgeInsets.symmetric(horizontal: 16),
+                              child: Row(
+                                children: [
+                                  // Total Opportunities Card
+                                  InfoCard(
+                                    title: "Total\nOpportunities",
+                                    count: "$totalCount",
+                                    icon1: Icons.trending_up,
+                                    icon2: Icons.work_outline,
+                                    backgroundColors: [
+                                      Color(0xFF4A90E2),
+                                      Color(0xFF357ABD),
+                                    ],
+                                  ),
+                                  SizedBox(width: 10,),
+                                  InfoCard(
+                                    title: "Active\nOpportunities",
+                                    count: "$activeCount",
+                                    icon1: Icons.notifications_active_outlined,
+                                    icon2: Icons.work_outline,
+                                    backgroundColors: [
+                                      Color.fromARGB(255, 226, 74, 74),
+                                      Color.fromARGB(255, 189, 53, 53),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        );
+                      },
                     ),
                   );
                 },
@@ -334,7 +408,8 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                     ),
                     TextButton(
                       onPressed: () {
-                        // Navigate to all opportunities
+                        // Navigate to search tab to view all opportunities
+                        widget.onNavigateToSearch?.call();
                       },
                       child: Text(
                         "View All",
@@ -349,24 +424,109 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                 ),
               ),
               SizedBox(height: 12,),
-              ListView.builder(
-                  itemCount: 5,
-                  physics: NeverScrollableScrollPhysics(),
-                  shrinkWrap: true,
-                  itemBuilder: (context, index) {
-                    return OppurtunitiesCard(
-                        title: "Flutter Developer",
-                        companyName: "Tech Company",
-                        eligibility: [
-                          "Bachelor's Degree",
-                          "2+ years of experience"
-                        ],
-                        category: "IT",
-                        place: "Remote",
-                        payout: "\$5000",
-                        deadLine: "2023-12-31",
-                        index: index);
-                  })
+              Consumer<FirestoreProvider>(
+                builder: (context, provider, child) {
+                  return StreamBuilder<QuerySnapshot>(
+                    stream: provider.getOpportunities(),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(20.0),
+                            child: CircularProgressIndicator(
+                              color: Color(0xFF4A90E2),
+                            ),
+                          ),
+                        );
+                      }
+
+                      if (snapshot.hasError) {
+                        return Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(20.0),
+                            child: Text(
+                              "Error loading opportunities",
+                              style: GoogleFonts.poppins(
+                                fontSize: 14,
+                                color: Colors.red,
+                              ),
+                            ),
+                          ),
+                        );
+                      }
+
+                      if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+                        return Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(40.0),
+                            child: Column(
+                              children: [
+                                Icon(
+                                  Icons.work_off_outlined,
+                                  size: 64,
+                                  color: Colors.grey[400],
+                                ),
+                                SizedBox(height: 16),
+                                Text(
+                                  "No opportunities yet",
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 16,
+                                    color: Colors.grey[600],
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      }
+
+                      // Sort opportunities by timestamp (most recent first) and take only 6
+                      final allOpportunities = snapshot.data!.docs;
+                      allOpportunities.sort((a, b) {
+                        final aData = a.data() as Map<String, dynamic>;
+                        final bData = b.data() as Map<String, dynamic>;
+                        final aTimestamp = aData['timestamp'];
+                        final bTimestamp = bData['timestamp'];
+                        
+                        if (aTimestamp == null) return 1;
+                        if (bTimestamp == null) return -1;
+                        
+                        if (aTimestamp is Timestamp && bTimestamp is Timestamp) {
+                          return bTimestamp.compareTo(aTimestamp); // Descending order (newest first)
+                        }
+                        return 0;
+                      });
+                      
+                      final opportunities = allOpportunities.take(6).toList();
+
+                      return ListView.builder(
+                        itemCount: opportunities.length,
+                        physics: NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        itemBuilder: (context, index) {
+                          final doc = opportunities[index];
+                          final data = doc.data() as Map<String, dynamic>;
+                          
+                          return OppurtunitiesCard(
+                            opportunityId: doc.id,
+                            title: data['title'] ?? 'Untitled',
+                            companyName: data['organization'] ?? 'Unknown',
+                            eligibility: data['eligibility'] ?? [],
+                            category: data['category'] ?? '',
+                            place: data['location'] ?? '',
+                            payout: data['payout'] ?? '',
+                            deadLine: _formatDate(data['lastdate']),
+                            createdOn: _formatDate(data['timestamp']),
+                            isActive: data['isActive'] ?? false,
+                            index: index,
+                          );
+                        },
+                      );
+                    },
+                  );
+                },
+              )
             ],
           ),
         ),

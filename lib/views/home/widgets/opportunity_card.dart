@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:hiring_competitions_coordinators_app/views/applicants/applicants_page.dart';
 
 class OppurtunitiesCard extends StatelessWidget {
+  final String opportunityId;
   final String title;
   final String companyName;
   final List<dynamic> eligibility;
@@ -13,9 +14,12 @@ class OppurtunitiesCard extends StatelessWidget {
   final String place;
   final String payout;
   final String deadLine;
+  final String createdOn;
+  final bool isActive;
   final int index;
 
   OppurtunitiesCard({
+    required this.opportunityId,
     required this.title,
     required this.companyName,
     required this.eligibility,
@@ -23,6 +27,8 @@ class OppurtunitiesCard extends StatelessWidget {
     required this.place,
     required this.payout,
     required this.deadLine,
+    required this.createdOn,
+    required this.isActive,
     required this.index,
     super.key
   });
@@ -35,12 +41,28 @@ class OppurtunitiesCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Prepare tags for passing to ApplicantsPage
+    List<String> tags = [];
+    if (category.isNotEmpty) tags.add(category);
+    if (place.isNotEmpty) tags.add(place);
+    if (payout.isNotEmpty) tags.add(payout);
+
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: InkWell(
         onTap: () {
           HapticFeedback.heavyImpact();
-          Navigator.push(context, MaterialPageRoute(builder: (context) => ApplicantsPage()));
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ApplicantsPage(
+                opportunityId: opportunityId,
+                opportunityTitle: title,
+                companyName: companyName,
+                tags: tags,
+              ),
+            ),
+          );
         },
         child: Container(
           padding: EdgeInsets.all(16),
@@ -111,15 +133,17 @@ class OppurtunitiesCard extends StatelessWidget {
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
-                      color: Color(0xFF50C878).withOpacity(0.1),
+                      color: isActive 
+                          ? Color(0xFF50C878).withOpacity(0.1)
+                          : Colors.red.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
-                      "ACTIVE",
+                      isActive ? "ACTIVE" : "CLOSED",
                       style: GoogleFonts.poppins(
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF50C878),
+                        color: isActive ? Color(0xFF50C878) : Colors.red,
                       ),
                     ),
                   ),
@@ -158,6 +182,22 @@ class OppurtunitiesCard extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 12),
+              // Created On
+              Row(
+                children: [
+                  Icon(Icons.calendar_today_outlined, size: 14, color: Colors.grey[600]),
+                  SizedBox(width: 4),
+                  Text(
+                    "Created: $createdOn",
+                    style: GoogleFonts.poppins(
+                      fontSize: 11,
+                      color: Colors.grey[500],
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 6),
               // Deadline and Action
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -179,7 +219,17 @@ class OppurtunitiesCard extends StatelessWidget {
                   InkWell(
                     onTap: () {
                       HapticFeedback.heavyImpact();
-                      Navigator.push(context, MaterialPageRoute(builder: (context) => ApplicantsPage()));
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ApplicantsPage(
+                            opportunityId: opportunityId,
+                            opportunityTitle: title,
+                            companyName: companyName,
+                            tags: tags,
+                          ),
+                        ),
+                      );
                     },
                     child: Container(
                       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:provider/provider.dart';
+import 'package:hiring_competitions_coordinators_app/backend/providers/firestore_provider.dart';
 import 'package:hiring_competitions_coordinators_app/firebase_options.dart';
 import 'package:hiring_competitions_coordinators_app/views/navigation/bottom_nav_bar.dart';
 
@@ -14,10 +16,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Hiring Competitions Coordinators App',
-      debugShowCheckedModeBanner: false,
-      home: BottomNavBar()
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => FirestoreProvider()),
+      ],
+      child: MaterialApp(
+        title: 'Hiring Competitions Coordinators App',
+        debugShowCheckedModeBanner: false,
+        home: BottomNavBar(),
+      ),
     );
   }
 }

@@ -5,20 +5,28 @@ import 'package:hiring_competitions_coordinators_app/views/search/search_page.da
 import '../profile/profile_page.dart';
 
 class BottomNavBar extends StatefulWidget {
-  BottomNavBar({super.key});
+  final int? initialIndex;
+  
+  BottomNavBar({super.key, this.initialIndex});
 
   @override
   State<BottomNavBar> createState() => _BottomNavBarState();
 }
 
 class _BottomNavBarState extends State<BottomNavBar> {
-  int _currentIndex = 0;
+  late int _currentIndex;
+  late List<Widget> _pages;
 
-  List<Widget> pages = [
-    HomePage(),
-    SearchPage(),
-    ProfilePage(),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _currentIndex = widget.initialIndex ?? 0;
+    _pages = [
+      HomePage(onNavigateToSearch: () => changeIndex(1)),
+      SearchPage(),
+      ProfilePage(),
+    ];
+  }
 
   void changeIndex(int value) {
     setState(() {
@@ -29,20 +37,33 @@ class _BottomNavBarState extends State<BottomNavBar> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      bottomNavigationBar: BottomNavigationBar(
-        onTap: (value) => changeIndex(value),
-        currentIndex: _currentIndex,
-        selectedItemColor: Colors.black87,
-        unselectedItemColor: Colors.black54,
-        backgroundColor: Colors.white,
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: "Search"),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
-        ],
+    return PopScope(
+      canPop: _currentIndex == 0,
+      onPopInvoked: (bool didPop) async {
+        if (!didPop && _currentIndex != 0) {
+          setState(() {
+            _currentIndex = 0;
+          });
+        }
+      },
+      child: Scaffold(
+        bottomNavigationBar: BottomNavigationBar(
+          onTap: (value) => changeIndex(value),
+          currentIndex: _currentIndex,
+          selectedItemColor: Colors.black87,
+          unselectedItemColor: Colors.black54,
+          backgroundColor: Colors.white,
+          items: [
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+            BottomNavigationBarItem(icon: Icon(Icons.search), label: "Search"),
+            BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+          ],
+        ),
+        body: IndexedStack(
+          index: _currentIndex,
+          children: _pages,
+        ),
       ),
-      body: pages[_currentIndex],
     );
   }
 }

@@ -25,15 +25,9 @@ class DefaultFirebaseOptions {
       case TargetPlatform.iOS:
         return ios;
       case TargetPlatform.macOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return macos;
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -74,4 +68,26 @@ class DefaultFirebaseOptions {
     iosClientId: '438545075754-o2laht96jf28im9gcpadl2uuhes4k4k8.apps.googleusercontent.com',
     iosBundleId: 'com.example.hiringCompetitionsCoordinatorsApp',
   );
+
+  static const FirebaseOptions macos = FirebaseOptions(
+    apiKey: 'AIzaSyBAiKPEC_ZTvl8Wu3v-0C13HC6G6IH8CcI',
+    appId: '1:438545075754:ios:2f09a19fcb7dd531f47d53',
+    messagingSenderId: '438545075754',
+    projectId: 'hiring-competitions-ff5cd',
+    storageBucket: 'hiring-competitions-ff5cd.firebasestorage.app',
+    androidClientId: '438545075754-33sv1ecp62nl42e7voefftse0g4il4ln.apps.googleusercontent.com',
+    iosClientId: '438545075754-o2laht96jf28im9gcpadl2uuhes4k4k8.apps.googleusercontent.com',
+    iosBundleId: 'com.example.hiringCompetitionsCoordinatorsApp',
+  );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyBaQlSUwCnoQHkct0SJAq8fTChAe1BnieU',
+    appId: '1:438545075754:web:9aa7b4a6c0499afef47d53',
+    messagingSenderId: '438545075754',
+    projectId: 'hiring-competitions-ff5cd',
+    authDomain: 'hiring-competitions-ff5cd.firebaseapp.com',
+    storageBucket: 'hiring-competitions-ff5cd.firebasestorage.app',
+    measurementId: 'G-VPJHLMK9GE',
+  );
+
 }
